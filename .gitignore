@@ -46,4 +46,6 @@ standalone_admin_password.txt
 Thumbs.db
 
 # Grafana
-grafana_data/
+grafana_data/.env
+.env-*
+docker-compose-WORKING.yml

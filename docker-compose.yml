@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: steam_analytics
       POSTGRES_USER: steam_user
-      POSTGRES_PASSWORD: steam_pass
+      POSTGRES_PASSWORD: steam_secure_pass_2024
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./data/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -23,7 +23,7 @@ services:
       - postgres
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://steam_user:steam_pass@postgres/steam_analytics
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://steam_user:steam_secure_pass_2024@postgres/steam_analytics
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     volumes:
@@ -45,7 +45,7 @@ services:
       - postgres
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://steam_user:steam_pass@postgres/steam_analytics
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://steam_user:steam_secure_pass_2024@postgres/steam_analytics
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
